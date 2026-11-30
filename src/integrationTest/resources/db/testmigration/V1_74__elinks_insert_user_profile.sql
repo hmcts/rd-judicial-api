@@ -6,7 +6,7 @@ INSERT INTO dbjudicialdata.judicial_user_profile (personal_code,known_as,surname
 VALUES ('34','Three2Kb','Three2Sb','Three2Fb','Mr','Three532@test.net','TRUE','2021-07-14 12:25:28.763','2021-07-14 12:25:28.763','5f8b26ba-0c8b-4192-b5c7-311d737f0ret','1.11112E+12','T.K','2020-03-31'),
 ('35','Four2Kb','Four2Sb','Four2Fb','Mr','Four534@test.net','TRUE','2021-07-14 12:25:28.763','2021-07-14 12:25:28.763','5f8b26ba-0c8b-4192-b5c7-311d737f0ytt','1.11112E+12','F.K','2020-04-30'),
 ('36','Five2Kb','Five2Sb','Five2Fb','Mr','Five535@test.net','TRUE','2021-07-14 12:25:28.763','2021-07-14 12:25:28.763','5f8b26ba-0c8b-4192-b5c7-rttd737f0ytt','1.11112E+12','F.K','2020-05-31'),
-('37','SIX2Kb','Six2Sb','Six2Fb','Mr','Six536@test.net','TRUE','2021-07-14 12:25:28.763','2021-07-14 12:25:28.763','5f8b26ba-0rtb-4192-b5c7-rttd737f0ytt','1.11112E+12','F.K','2020-06-30'),
+('37','SIX2Kb','Six2Sb','Six2Fb','Mr','Six536@test.net','TRUE','2021-07-14 12:25:28.763','2021-07-14 12:25:28.763','5f8b26ba-0rtb-4192-b5c7-rttd737f0ytt','1.11112E+12','F.K',NULL),
 ('38','Seven2Kb','Seven2Sb','Seven2Fb','Mr','Seven537@test.net','TRUE','2021-07-14 12:25:28.763','2021-07-14 12:25:28.763','5f8msdba-0rtb-4192-b5c7-rttd737f0ytt','1.11112E+12','S.K','2020-07-31'),
 ('39','Seven3Kb','Seven3Sb','Seven3Fb','Mr','Seven538@test.net','TRUE','2021-07-14 12:25:28.763','2021-07-14 12:25:28.763','5f8msdba-0rtb-4192-b5c7-rttd737f0ytt','1.11112E+12','S.K','2020-08-31');
 

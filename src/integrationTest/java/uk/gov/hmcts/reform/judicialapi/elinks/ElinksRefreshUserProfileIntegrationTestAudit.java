@@ -128,7 +128,7 @@ public class ElinksRefreshUserProfileIntegrationTestAudit extends ElinksDataLoad
         return Stream.of(
                 arguments("5f8b26ba-0c8b-4192-b5c7-311d737f0ret", "2020-03-31"),
                 arguments("5f8b26ba-0c8b-4192-b5c7-311d737f0ytt", "2020-04-30"),
-                arguments("5f8b26ba-0c8b-4192-b5c7-rttd737f0ytt", "2020-05-31")
+                arguments("5f8b26ba-0rtb-4192-b5c7-rttd737f0ytt", null)
         );
     }
 
