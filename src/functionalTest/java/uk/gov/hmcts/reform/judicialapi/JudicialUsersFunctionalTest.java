@@ -95,7 +95,8 @@ class JudicialUsersFunctionalTest extends AuthorizationFunctionalTest {
 
         RefreshRoleRequest refreshRoleRequest = RefreshRoleRequest.builder()
                 .sidamIds(Collections.emptyList())
-                .objectIds(List.of("85f3e8e4-609c-429a-9669-87396ffd9c33", "41a029c9-8660-4664-89d7-d6735bcdc639", "56709abc-d67e-41ae-9191-e064c40227bb"))
+                .objectIds(List.of("85f3e8e4-609c-429a-9669-87396ffd9c33", "41a029c9-8660-4664-89d7-d6735bcdc639",
+                        "56709abc-d67e-41ae-9191-e064c40227bb"))
                 .build();
 
         Response refreshResponse = judicialApiClient.refreshUserProfiles(refreshRoleRequest, 10, 0,
