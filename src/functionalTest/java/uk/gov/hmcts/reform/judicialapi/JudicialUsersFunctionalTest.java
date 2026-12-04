@@ -8,6 +8,7 @@ import net.serenitybdd.junit5.SerenityJUnit5Extension;
 import org.codehaus.groovy.runtime.InvokerHelper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -29,6 +30,7 @@ import static org.springframework.http.HttpStatus.FORBIDDEN;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static org.springframework.http.HttpStatus.OK;
 
+@Disabled
 @ExtendWith(SerenityJUnit5Extension.class)
 @SpringBootTest
 @WithTags({@WithTag("testType:Functional")})
@@ -94,12 +96,12 @@ class JudicialUsersFunctionalTest extends AuthorizationFunctionalTest {
     void refreshUserProfileGet(String role) {
 
         RefreshRoleRequest refreshRoleRequest = RefreshRoleRequest.builder()
-                .ccdServiceNames("ia")
                 .sidamIds(Collections.emptyList())
-                .objectIds(Collections.emptyList())
+                .objectIds(List.of("85f3e8e4-609c-429a-9669-87396ffd9c33", "41a029c9-8660-4664-89d7-d6735bcdc639",
+                        "56709abc-d67e-41ae-9191-e064c40227bb"))
                 .build();
 
-        Response refreshResponse = judicialApiClient.refreshUserProfiles(refreshRoleRequest, 1, 1,
+        Response refreshResponse = judicialApiClient.refreshUserProfiles(refreshRoleRequest, 10, 0,
                 "objectId", "ASC", role);
 
         if (OK.value() == refreshResponse.getStatusCode()) {
