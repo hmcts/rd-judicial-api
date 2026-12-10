@@ -50,10 +50,13 @@ public class IdamRepository {
 
         try {
             String bearerToken = "Bearer " + jwtToken;
+            UserInfo userInfo;
             if (useOidcApi) {
-                return idamOpenIdFeignClient.retrieveUserInfo(bearerToken);
+                userInfo = idamOpenIdFeignClient.retrieveUserInfo(bearerToken);
+            } else {
+                userInfo = idamClient.getUserInfo(bearerToken);
             }
-            return idamClient.getUserInfo(bearerToken);
+            return userInfo;
         } catch (FeignException feignException) {
             log.error("FeignException Unauthorized: retrieve user info ", feignException);
             throw new UnauthorizedException("User is not authorized", feignException);
