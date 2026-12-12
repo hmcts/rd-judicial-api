@@ -1,7 +1,6 @@
 package uk.gov.hmcts.reform.judicialapi.elinks.service.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import feign.Request;
 import feign.Response;
 import jakarta.validation.constraints.NotNull;
@@ -90,7 +89,7 @@ class ElinkUserServiceImplTest {
 
     @Spy
     LocationMapppingRepository locationMappingRepository;
-    ObjectMapper mapper = new ObjectMapper();
+    JsonMapper mapper = JsonMapper.builder().build();
 
     private List<String> searchServiceCode;
 
@@ -635,7 +634,7 @@ class ElinkUserServiceImplTest {
     }
 
     @Test
-    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_200() throws JsonProcessingException {
+    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_200() {
         var lrdOrgInfoServiceResponse = new LrdOrgInfoServiceResponse();
         lrdOrgInfoServiceResponse.setServiceCode("BFA1");
         lrdOrgInfoServiceResponse.setCcdServiceName("cmc");
@@ -678,7 +677,7 @@ class ElinkUserServiceImplTest {
     }
 
     @Test
-    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_when_Response_Empty() throws JsonProcessingException {
+    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_when_Response_Empty() {
 
         var lrdOrgInfoServiceResponse = new LrdOrgInfoServiceResponse();
         lrdOrgInfoServiceResponse.setServiceCode("BFA1");
@@ -703,7 +702,7 @@ class ElinkUserServiceImplTest {
     }
 
     @Test
-    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_when_Response_Null() throws JsonProcessingException {
+    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_when_Response_Null() {
 
         var lrdOrgInfoServiceResponse = new LrdOrgInfoServiceResponse();
         lrdOrgInfoServiceResponse.setServiceCode("BFA1");
@@ -728,8 +727,7 @@ class ElinkUserServiceImplTest {
 
 
     @Test
-    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_when_LrdResponseIsEmpty()
-            throws JsonProcessingException {
+    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_when_LrdResponseIsEmpty() {
 
         var body = mapper.writeValueAsString(Collections.emptyList());
 
@@ -745,8 +743,7 @@ class ElinkUserServiceImplTest {
     }
 
     @Test
-    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_when_LrdResponseReturns400()
-            throws JsonProcessingException {
+    void test_elinksRefreshUserProfile_BasedOnCcdServiceNames_when_LrdResponseReturns400() {
         var errorResponse = ErrorResponse
                 .builder()
                 .errorCode(400)
@@ -776,7 +773,7 @@ class ElinkUserServiceImplTest {
     }
 
     @Test
-    void test_elinksRefreshUserProfile_BasedOnCcdServiceName_St_Cic_200() throws JsonProcessingException {
+    void test_elinksRefreshUserProfile_BasedOnCcdServiceName_St_Cic_200() {
         var lrdOrgInfoServiceResponse = new LrdOrgInfoServiceResponse();
         lrdOrgInfoServiceResponse.setServiceCode("BBA2");
         lrdOrgInfoServiceResponse.setCcdServiceName("ST_CIC");
