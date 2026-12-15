@@ -12,9 +12,11 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.caffeine.CaffeineCache;
+import org.springframework.test.util.ReflectionTestUtils;
 import uk.gov.hmcts.reform.idam.client.IdamClient;
 import uk.gov.hmcts.reform.idam.client.models.UserInfo;
 import uk.gov.hmcts.reform.judicialapi.controller.advice.UnauthorizedException;
+import uk.gov.hmcts.reform.judicialapi.elinks.feign.IdamOpenIdFeignClient;
 import uk.gov.hmcts.reform.judicialapi.repository.IdamRepository;
 
 import java.util.HashMap;
@@ -34,6 +36,9 @@ import static org.mockito.Mockito.when;
 class IdamRepositoryTest {
     @Mock
     private IdamClient idamClient;
+
+    @Mock
+    private IdamOpenIdFeignClient idamOpenIdFeignClient;
 
     @Mock
     private CacheManager cacheManager;
@@ -60,6 +65,26 @@ class IdamRepositoryTest {
         verify(cacheManager, times(1)).getCache(any());
         verify(caffeineCacheMock, times(1)).getNativeCache();
         verify(cache, times(1)).estimatedSize();
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void getUserInfoUsesOpenIdUserInfoWhenOidcApiIsEnabled() {
+        UserInfo userInfo = mock(UserInfo.class);
+        CaffeineCache caffeineCacheMock = mock(CaffeineCache.class);
+
+        ReflectionTestUtils.setField(idamRepository, "useOidcApi", true);
+        when(idamOpenIdFeignClient.retrieveUserInfo("Bearer Test")).thenReturn(userInfo);
+        when(cacheManager.getCache(anyString())).thenReturn(caffeineCacheMock);
+        var cache = mock(Cache.class);
+        when(caffeineCacheMock.getNativeCache()).thenReturn(cache);
+        when(cache.estimatedSize()).thenReturn(anyLong());
+
+        UserInfo returnedUserInfo = idamRepository.getUserInfo("Test");
+
+        assertThat(returnedUserInfo).isSameAs(userInfo);
+        verify(idamOpenIdFeignClient).retrieveUserInfo("Bearer Test");
+        verify(idamClient, times(0)).getUserInfo(any());
     }
 
     @Test
